@@ -1,0 +1,15 @@
+[tools]
+node = "24.18.0"
+bun = "1.4.5"
+
+[tasks.install]
+run = "bun ci"
+
+[tasks.dev]
+run = "bun run storybook"
+
+[tasks.build]
+run = "bun run build"
+
+[tasks.check]
+run = "bun run check"

@@ -1,0 +1,31 @@
+@import "../tokens/index.css";
+
+:root,
+[data-ds-theme="light"] {
+  --ds-background: var(--ds-sand-50);
+  --ds-surface: var(--ds-sand-0);
+  --ds-foreground: var(--ds-ink-900);
+  --ds-muted: var(--ds-sand-600);
+  --ds-accent: var(--ds-orange-300);
+  --ds-on-accent: var(--ds-ink-950);
+  --ds-accent-secondary: var(--ds-orange-800);
+  --ds-border: var(--ds-sand-200);
+  --ds-accent-hover: var(--ds-orange-400);
+  --ds-surface-hover: var(--ds-sand-150);
+  --ds-card-border: var(--ds-sand-200);
+}
+
+:root.dark,
+[data-ds-theme="dark"] {
+  --ds-background: var(--ds-plum-950);
+  --ds-surface: var(--ds-plum-900);
+  --ds-foreground: var(--ds-sand-100);
+  --ds-muted: var(--ds-plum-300);
+  --ds-accent: var(--ds-violet-500);
+  --ds-on-accent: var(--ds-plum-950);
+  --ds-accent-secondary: var(--ds-mint-200);
+  --ds-border: var(--ds-mint-200);
+  --ds-accent-hover: var(--ds-violet-400);
+  --ds-surface-hover: var(--ds-plum-800);
+  --ds-card-border: var(--ds-slate-700);
+}

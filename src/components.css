@@ -1,0 +1,92 @@
+.ds-button,
+.ds-badge {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ds-button {
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-8);
+  padding: var(--ds-space-8) var(--ds-space-12);
+  min-height: var(--ds-size-control);
+  border: var(--ds-stroke-default) solid transparent;
+  border-radius: var(--ds-radius-md);
+  font: var(--ds-label-button);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ds-button--primary {
+  background: var(--ds-accent);
+  color: var(--ds-on-accent);
+}
+
+.ds-button--secondary {
+  color: var(--ds-foreground);
+  border-color: currentColor;
+  background: transparent;
+}
+
+.ds-button:focus-visible {
+  outline: var(--ds-stroke-focus) solid var(--ds-foreground);
+  outline-offset: 3px;
+}
+
+.ds-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ds-badge {
+  display: inline-block;
+  padding: var(--ds-space-2) var(--ds-space-8);
+  border-radius: var(--ds-radius-pill);
+  color: var(--ds-accent-secondary);
+  border: var(--ds-stroke-default) solid color-mix(in srgb, currentColor 32%, transparent);
+  font: var(--ds-label-badge);
+}
+
+.ds-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ds-space-16);
+  min-width: 0;
+  padding: var(--ds-space-24);
+  border: var(--ds-stroke-default) solid var(--ds-card-border);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-foreground);
+  overflow-wrap: anywhere;
+}
+
+.ds-card > :where(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  font: var(--ds-heading-card);
+}
+
+.ds-card > :where(p) {
+  margin: 0;
+  font: var(--ds-body-reading);
+  color: var(--ds-muted);
+}
+
+@media (hover: hover) {
+  .ds-button--primary:not(:disabled):hover {
+    background: var(--ds-accent-hover);
+  }
+
+  .ds-button--secondary:not(:disabled):hover {
+    background: var(--ds-surface);
+  }
+
+  .ds-card:hover {
+    background: var(--ds-surface-hover);
+    border-color: color-mix(in srgb, var(--ds-accent) 40%, transparent);
+  }
+}

@@ -1,0 +1,13 @@
+:root {
+  --ds-font-sans: Ubuntu, system-ui, sans-serif;
+  --ds-font-serif: Rokkitt, Georgia, serif;
+  --ds-heading-hero: 700 3rem/3.5rem var(--ds-font-sans);
+  --ds-heading-card: 700 1.25rem/1.625rem var(--ds-font-sans);
+  --ds-body-intro: 500 1.25rem/1.75rem var(--ds-font-serif);
+  --ds-body-default: 400 1rem/1.5rem var(--ds-font-serif);
+  --ds-body-reading: 400 1.125rem/1.75rem var(--ds-font-serif);
+  --ds-label-button: 600 1rem/1.25rem var(--ds-font-serif);
+  --ds-label-badge: 500 0.75rem/1rem var(--ds-font-sans);
+  --ds-label-section: 500 1rem/1.5rem var(--ds-font-sans);
+  --ds-label-role: 500 1.125rem/1.75rem var(--ds-font-sans);
+}

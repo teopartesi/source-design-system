@@ -1,0 +1,21 @@
+:root {
+  --ds-sand-0: #fffdfa;
+  --ds-sand-50: #faf7f2;
+  --ds-sand-100: #f5f0e8;
+  --ds-sand-150: #f1efec;
+  --ds-sand-200: #e6dcd0;
+  --ds-sand-600: #75675c;
+  --ds-ink-900: #171412;
+  --ds-ink-950: #0d0d0d;
+  --ds-plum-300: #b8afb5;
+  --ds-plum-800: #292427;
+  --ds-plum-900: #1c171b;
+  --ds-plum-950: #0d0106;
+  --ds-slate-700: #38453d;
+  --ds-orange-300: #fdba74;
+  --ds-orange-400: #f5aa63;
+  --ds-orange-800: #8a4b25;
+  --ds-violet-400: #9291ff;
+  --ds-violet-500: #7f7eff;
+  --ds-mint-200: #a9fbc3;
+}

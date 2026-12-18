@@ -1,0 +1,48 @@
+@font-face {
+  font-family: Rokkitt;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/rokkitt/files/rokkitt-latin-wght-normal.woff2") format("woff2");
+}
+
+.preview {
+  background: var(--ds-background);
+  color: var(--ds-foreground);
+  font: var(--ds-body-default);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: clamp(16px, 5vw, 64px);
+}
+
+.gallery {
+  margin: auto;
+  max-width: 800px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ds-space-40);
+}
+
+.gallery h1 {
+  margin: 0;
+  font: var(--ds-heading-hero);
+  font-size: clamp(2rem, 6vw, 3rem);
+  line-height: 1.15;
+}
+
+.gallery h2 {
+  margin: 0 0 var(--ds-space-16);
+  color: var(--ds-muted);
+  font: var(--ds-label-section);
+}
+
+.examples {
+  display: flex;
+  gap: var(--ds-space-16);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.project {
+  width: min(100%, 372px);
+}
