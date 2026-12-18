@@ -1,0 +1,51 @@
+{
+  "name": "@teopartesi/source-design-system",
+  "version": "1.0.0",
+  "description": "Themeable React components and standalone CSS design tokens for web applications.",
+  "license": "MIT",
+  "author": "Téo Partesi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/teopartesi/source-design-system.git"
+  },
+  "homepage": "https://github.com/teopartesi/source-design-system#readme",
+  "bugs": "https://github.com/teopartesi/source-design-system/issues",
+  "packageManager": "bun@1.4.5",
+  "type": "module",
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./components.css": "./dist/components.css",
+    "./tokens.css": "./dist/tokens/index.css",
+    "./themes/portfolio.css": "./dist/themes/portfolio.css"
+  },
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-css.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "bun run build && node --test tests/*.test.mjs",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build --disable-telemetry",
+    "check": "bun run typecheck && bun run test && bun run build-storybook",
+    "prepack": "bun run build"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@storybook/react-vite": "^10.0.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "storybook": "^10.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}
