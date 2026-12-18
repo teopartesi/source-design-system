@@ -5,12 +5,18 @@ import { renderToStaticMarkup as render } from "react-dom/server";
 import { Badge, Button, ButtonLink, Card } from "@teopartesi/source-design-system";
 
 test("le lien conserve son ancre, sa variante et ses attributs", () => {
-  const html = render(h(ButtonLink, {
-    href: "#experience",
-    variant: "secondary",
-    className: "hero",
-    "aria-label": "Mon parcours",
-  }, "Parcours"));
+  const html = render(
+    h(
+      ButtonLink,
+      {
+        href: "#experience",
+        variant: "secondary",
+        className: "hero",
+        "aria-label": "Mon parcours",
+      },
+      "Parcours",
+    ),
+  );
   assert.match(html, /^<a /);
   assert.match(html, /href="#experience"/);
   assert.match(html, /class="ds-button ds-button--secondary hero"/);
@@ -30,10 +36,14 @@ test("le type submit explicite est transmis au bouton", () => {
 });
 
 test("la carte accepte du contenu libre et un badge sans imposer de lien", () => {
-  const html = render(h(Card, { "aria-labelledby": "project", className: "project" },
-    h("h2", { id: "project" }, "Portfolio"),
-    h(Badge, { className: "tech" }, "Next.js"),
-  ));
+  const html = render(
+    h(
+      Card,
+      { "aria-labelledby": "project", className: "project" },
+      h("h2", { id: "project" }, "Portfolio"),
+      h(Badge, { className: "tech" }, "Next.js"),
+    ),
+  );
   assert.match(html, /^<article /);
   assert.match(html, /class="ds-card project"/);
   assert.match(html, /aria-labelledby="project"/);

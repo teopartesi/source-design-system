@@ -12,6 +12,6 @@
 
 ## Verification
 
-Run `bun run check` and `npm pack --dry-run --ignore-scripts`. Verify affected stories visually for UI changes. Extend the SSR and public CSS tests for API changes. Update README examples alongside exports or commands.
+Run `bun run check` and `npm pack --dry-run --ignore-scripts`. The check runs ESLint, Prettier, TypeScript, Vitest, the package build, SSR and CSS tests, and the static Storybook build. Use `bun run test:unit` for interactions and `bun run test:ssr` for the built package. Verify affected stories visually for UI changes. Extend the SSR and public CSS tests for API changes. Update README examples alongside exports or commands.
 
 Do not commit generated output, credentials or local environment files. Publishing a package, creating a release, and pushing changes require explicit authorization.

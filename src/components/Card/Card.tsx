@@ -1,6 +1,6 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 
-export type CardProps = ComponentPropsWithoutRef<"article">;
+export type CardProps = ComponentPropsWithRef<"article">;
 
 export function Card({ className = "", ...props }: CardProps) {
   return <article className={`ds-card ${className}`.trim()} {...props} />;

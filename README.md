@@ -17,15 +17,29 @@ mise run dev
 
 Storybook est disponible sur [localhost:6006](http://localhost:6006). Si les outils sont déjà installés, utilise directement les commandes suivantes à la racine du dépôt.
 
-| Commande | Résultat |
-| --- | --- |
-| `bun ci` | Installe les dépendances depuis `bun.lock` sans le modifier |
-| `bun run storybook` | Lance Storybook |
-| `bun run typecheck` | Vérifie les sources, les stories et la configuration |
-| `bun run build` | Génère le module ESM, les types et les feuilles de style dans `dist/` |
-| `bun run test` | Reconstruit le paquet puis teste le rendu serveur et les exports CSS |
-| `bun run build-storybook` | Génère la documentation statique dans `storybook-static/` |
-| `bun run check` | Lance les contrôles de types, les tests et le build de Storybook |
+| Commande                  | Résultat                                                                              |
+| ------------------------- | ------------------------------------------------------------------------------------- |
+| `bun ci`                  | Installe les dépendances depuis `bun.lock` sans le modifier                           |
+| `bun run storybook`       | Lance Storybook                                                                       |
+| `bun run lint`            | Vérifie le code avec ESLint                                                           |
+| `bun run format:check`    | Vérifie le formatage avec Prettier. Utilise `bun run format` pour le corriger         |
+| `bun run typecheck`       | Vérifie les sources, les stories, les tests TypeScript et la configuration            |
+| `bun run build`           | Génère le module ESM, les types et les feuilles de style dans `dist/`                 |
+| `bun run test:unit`       | Lance les tests Vitest des interactions, des stories et du balisage                   |
+| `bun run test:ssr`        | Reconstruit le paquet puis teste le rendu serveur, les exports CSS et les contrastes  |
+| `bun run test`            | Lance les deux suites de tests                                                        |
+| `bun run build-storybook` | Génère la documentation statique dans `storybook-static/`                             |
+| `bun run check`           | Lance ESLint, Prettier, TypeScript, les deux suites de tests et le build de Storybook |
+
+## Vérifier les composants dans Storybook
+
+Ouvre **Portfolio → Composants** pour comparer les galeries Clair et Sombre à la [planche Figma](https://www.figma.com/design/3B77oYpL82MiMqFuf3AsrX/Source-Design-System?node-id=4-4). Ces deux galeries ont un thème fixe. Dans **Composants**, utilise le sélecteur de thème pour examiner chaque exemple avec les polices Ubuntu et Rokkitt chargées localement.
+
+- Survole les cartes, les boutons et les liens. Utilise Tab pour contrôler le contour de focus et vérifie que le bouton désactivé reste hors du parcours clavier.
+- Ouvre **Button → Clavier** pour rejouer automatiquement Tab puis Entrée.
+- Vérifie **ButtonLink → Mobile** et **Badge → Libellé long** à 320 px de large.
+
+Testing Library simule les interactions dans jsdom. Axe vérifie le balisage. Les tests CSS calculent séparément le contraste des paires de couleurs de texte dans les deux modes, y compris au survol. Le seuil retenu est de 4,5:1 pour les textes actifs. Ces tests ne mesurent ni la disposition à l’écran ni le rendu des polices.
 
 ## Essayer la version locale
 
@@ -59,7 +73,9 @@ export function Project() {
       <h2 id="portfolio-title">Portfolio</h2>
       <p>Un site personnel déployé sur OVH.</p>
       <Badge>Next.js</Badge>
-      <ButtonLink href="/cv" variant="secondary">Consulter mon CV</ButtonLink>
+      <ButtonLink href="/cv" variant="secondary">
+        Consulter mon CV
+      </ButtonLink>
     </Card>
   );
 }
@@ -70,16 +86,16 @@ export function Project() {
 - `Badge` rend un libellé non interactif dans un `span`.
 - `Card` rend un `article`. Choisis le niveau de titre selon la page et fournis le texte, les badges et les liens comme enfants.
 
-Chaque composant transmet les attributs natifs et accepte `className`. Les composants se rendent côté serveur. Les gestionnaires d’événements restent dans les composants clients de l’application.
+Chaque composant transmet les attributs natifs, `className` et la `ref` React 19 à son élément HTML. Les composants se rendent côté serveur. Les gestionnaires d’événements restent dans les composants clients de l’application.
 
 ## Utiliser les styles seuls
 
-| Export CSS | Contenu |
-| --- | --- |
-| `/styles.css` | Thème Portfolio et composants, compatible avec l’import historique du site |
-| `/themes/portfolio.css` | Primitives, dimensions, typographies et couleurs sémantiques |
-| `/tokens.css` | Primitives, dimensions et typographies seules |
-| `/components.css` | Classes des composants qui attendent un thème |
+| Export CSS              | Contenu                                                                    |
+| ----------------------- | -------------------------------------------------------------------------- |
+| `/styles.css`           | Thème Portfolio et composants, compatible avec l’import historique du site |
+| `/themes/portfolio.css` | Primitives, dimensions, typographies et couleurs sémantiques               |
+| `/tokens.css`           | Primitives, dimensions et typographies seules                              |
+| `/components.css`       | Classes des composants qui attendent un thème                              |
 
 Pour utiliser les variables dans une application Angular, importe le thème dans sa feuille de style globale. Aucun import JavaScript n’est nécessaire. React et React DOM sont des dépendances paires du paquet actuel.
 

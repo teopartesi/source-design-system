@@ -1,5 +1,12 @@
-.ds-button {
+.ds-button,
+.ds-badge {
   box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.ds-button {
+  text-align: center;
   display: inline-flex;
   align-items: center;
   justify-content: center;

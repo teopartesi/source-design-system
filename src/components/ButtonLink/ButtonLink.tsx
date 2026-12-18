@@ -1,7 +1,7 @@
-import type { ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithRef } from "react";
 import { buttonClasses, type ButtonVariant } from "../Button/appearance.js";
 
-export type ButtonLinkProps = ComponentPropsWithoutRef<"a"> & {
+export type ButtonLinkProps = ComponentPropsWithRef<"a"> & {
   href: string;
   variant?: ButtonVariant;
 };

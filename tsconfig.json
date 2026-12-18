@@ -5,5 +5,5 @@
     "emitDeclarationOnly": false,
     "noEmit": true
   },
-  "include": ["src", "stories", ".storybook", "vite.config.ts"]
+  "include": ["src", "stories", ".storybook", "tests", "vite.config.ts", "vitest.config.ts"]
 }
